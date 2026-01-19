@@ -1,0 +1,29 @@
+# circuit breaker test profile
+# simulates service outages for testing circuit breaker patterns
+
+name = "circuit_breaker"
+
+[rate_limit]
+enabled = false
+
+[transient_failure]
+enabled = false
+
+[latency]
+enabled = true
+base_latency_ms = 20
+p50_ms = 100
+p95_ms = 300
+p99_ms = 1000
+
+[auth]
+enabled = false
+
+[pagination]
+enabled = false
+
+[circuit_breaker]
+enabled = true
+failures_before_outage = 5      # after 5 failures, service goes down
+outage_duration_seconds = 30    # stays down for 30 seconds
+endpoint = "/unstable"          # the endpoint that exhibits this behavior
