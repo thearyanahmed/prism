@@ -1,0 +1,26 @@
+# slow responses profile
+# simulates high latency for testing timeout handling
+
+name = "slow_responses"
+
+[rate_limit]
+enabled = false
+
+[transient_failure]
+enabled = false
+
+[latency]
+enabled = true
+base_latency_ms = 500           # minimum 500ms on every request
+p50_ms = 2000                   # half of requests take 2+ seconds
+p95_ms = 5000                   # 5% take 5+ seconds
+p99_ms = 15000                  # 1% take 15+ seconds (likely timeout)
+
+[auth]
+enabled = false
+
+[pagination]
+enabled = false
+
+[circuit_breaker]
+enabled = false
