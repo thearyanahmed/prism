@@ -1,0 +1,36 @@
+# strict rate limiting profile
+# simulates aggressive rate limiting like Twitter API
+
+name = "rate_limit_strict"
+
+[rate_limit]
+enabled = true
+requests_per_window = 15      # like Twitter's 15 req/15 min
+window_seconds = 900          # 15 minute window
+include_headers = true
+
+[transient_failure]
+enabled = false
+
+[latency]
+enabled = true
+base_latency_ms = 20
+p50_ms = 80
+p95_ms = 300
+p99_ms = 800
+
+[auth]
+enabled = true
+valid_tokens = ["valid-token", "test-token"]
+token_ttl_seconds = 3600
+require_auth_globally = false
+
+[pagination]
+enabled = true
+default_page_size = 20
+max_page_size = 100
+total_items = 150
+style = "offset"
+
+[circuit_breaker]
+enabled = false
