@@ -1,0 +1,44 @@
+# default test profile
+# balanced settings for general API client testing
+
+name = "default"
+
+[rate_limit]
+enabled = true
+requests_per_window = 100
+window_seconds = 60
+include_headers = true
+
+[transient_failure]
+enabled = false
+error_code = 503
+failure_duration_seconds = 30
+recovery_duration_seconds = 60
+failure_probability = 0.0
+mode = "duration"
+
+[latency]
+enabled = false
+base_latency_ms = 0
+p50_ms = 50
+p95_ms = 200
+p99_ms = 1000
+
+[auth]
+enabled = true
+valid_tokens = ["valid-token", "test-token"]
+token_ttl_seconds = 3600
+require_auth_globally = false
+
+[pagination]
+enabled = true
+default_page_size = 20
+max_page_size = 100
+total_items = 150
+style = "offset"
+
+[circuit_breaker]
+enabled = false
+failures_before_outage = 5
+outage_duration_seconds = 30
+endpoint = "/unstable"
