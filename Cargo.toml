@@ -1,0 +1,18 @@
+[package]
+name = "prism"
+version = "0.1.0"
+edition = "2021"
+description = "Generic mock API server for luxctl validation"
+repository = "https://github.com/projectlighthouse/prism"
+
+[dependencies]
+salvo = { version = "0.77", features = ["logging"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+clap = { version = "4", features = ["derive", "env"] }
+parking_lot = "0.12"
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
