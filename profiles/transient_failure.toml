@@ -1,0 +1,31 @@
+# transient failure profile
+# simulates intermittent 503 errors for testing retries
+
+name = "transient_failure"
+
+[rate_limit]
+enabled = false
+
+[transient_failure]
+enabled = true
+error_code = 503
+failure_duration_seconds = 10   # fail for 10 seconds
+recovery_duration_seconds = 30  # then recover for 30 seconds
+failure_probability = 0.0       # not used in duration mode
+mode = "duration"
+
+[latency]
+enabled = true
+base_latency_ms = 10
+p50_ms = 50
+p95_ms = 150
+p99_ms = 500
+
+[auth]
+enabled = false
+
+[pagination]
+enabled = false
+
+[circuit_breaker]
+enabled = false
